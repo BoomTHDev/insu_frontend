@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-primary: #0050a0;
+
+  /* Secondary */
+  --color-secondary: #0077cc;
+  --color-teal: #0099a8;
+  --color-accent-orange: #ff9500;
+
+  /* Accent */
+  --color-accent-amber: #f5a623;
+  --color-accent-lime: #cddc39;
+  --color-accent-red: #e53935;
+
+  /* Background */
+  --color-bg-light: #f5f7fa;
+  --color-bg-soft: #e9eef4;
+  --color-bg-white: #ffffff;
+
+  /* Neutral */
+  --color-text-dark: #1a1a1a;
+  --color-text-medium: #6b778c;
+  --color-border-light: #cfd6e0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.primary-btn {
+    @apply w-full rounded-2xl bg-primary px-4 py-3 text-sm font-semibold uppercase tracking-wider text-white transition duration-200 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-teal flex items-center justify-center gap-2
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.secondary-btn {
+    @apply bg-secondary text-white p-2 rounded-md cursor-pointer
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.accent-btn {
+    @apply bg-white text-secondary p-2 rounded-md cursor-pointer
+}
+
+.text-input {
+    @apply w-full rounded-2xl border border-border-light bg-white/80 px-4 py-3 text-sm text-text-dark placeholder:text-text-medium transition duration-200 focus:border-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal pl-11
+}
+
+.alert-error {
+    @apply rounded-2xl border border-accent-red/40 bg-accent-red/10 px-4 py-2 text-xs text-accent-red
+}
+
+.input-wrapper {
+    @apply relative
+}
+
+.otp-digits-grid {
+    @apply grid grid-cols-6 gap-3
+}
+
+.otp-digit-input {
+    @apply aspect-square w-full rounded-2xl border border-border-light bg-white/90 text-center text-xl font-semibold text-text-dark transition duration-150 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal disabled:cursor-not-allowed
+}
+
+.otp-button {
+    @apply absolute right-2 top-1/2 -translate-y-1/2 rounded-2xl bg-secondary px-4 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-white transition duration-150 hover:bg-primary disabled:cursor-not-allowed disabled:bg-border-light disabled:text-text-medium flex items-center gap-1.5
+}
+
+.input-icon {
+    @apply pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-secondary opacity-80
+}
+
+.input-label {
+    @apply text-sm font-medium text-text-dark
+}
+
+.checkbox-input {
+    accent-color: var(--color-primary);
+    @apply h-4 w-4 rounded border border-border-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal
 }
